@@ -37,6 +37,17 @@ their pools and never on themselves. Only Rhea Finance pools are counted so far.
 22 October 2026 use methodology `near-token-backing-v1`; earlier ones are `near-token-backing-v0`
 (classic pools only, no 24-hour hold) and still verify with current code.
 
+**While Rhea's API refuses this robot.** Since 30 November 2026 Rhea Finance's API has answered 403
+to GitHub's machines, where the robot runs. Until it can be read again, editions are built without
+it and say so in `provenance.priceSource` (`intear-near`). The pools, the same Rhea pools, are read
+from NEAR itself at one block. The trusted tokens' prices come from
+[Intear](https://docs.intear.tech/api/), each checked against NEAR's deep pools, and a gap over 5%
+stops the run. The tokens stay those of Rhea's last price list; each is priced by Intear, or else by
+its deepest pool against a trusted token, or else keeps its last price. Grades use only the trusted
+tokens' prices and the pools, so this changes quoted prices, not how a grade is worked out. The
+details are in
+[RISK_METHODOLOGY.md](https://github.com/noobshole/svalin-agent/blob/main/docs/RISK_METHODOLOGY.md#svalin-index-near-token-grades).
+
 ## Don't trust it, verify it
 
 Every grade can be recomputed by anyone. Each edition archives the exact Rhea Finance data it was
@@ -85,7 +96,8 @@ edition:
 - `edition.json`: the sealed record: hashes of the inputs and the index, the code commit and the
   fingerprint.
 - `inputs/prices.json.gz` and `inputs/pools.json.gz`: the exact Rhea Finance responses (Ref
-  Finance's indexer before 26 November 2026).
+  Finance's indexer before 26 November 2026). For an `intear-near` edition, the price list the run
+  graded from and the pools as NEAR held them at the recorded block.
 - `inputs/dcl-pools.json.gz`: every concentrated-liquidity pool on `dclv2.ref-labs.near`, with the
   fields the grades use.
 - `inputs/history.json.gz`: each token's backing over the last 24 hours, which the grades are
@@ -149,7 +161,8 @@ The method is in
 [`.github/workflows/build.yml`](.github/workflows/build.yml) is scheduled every hour; GitHub runs it every few hours. It checks out the
 [Svalin code](https://github.com/noobshole/svalin-agent), runs
 [`apps/api/scripts/near-index.ts`](https://github.com/noobshole/svalin-agent/blob/main/apps/api/scripts/near-index.ts)
-against Rhea Finance, FastNEAR and NearBlocks, verifies the result with
+against Rhea Finance (Intear and NEAR itself while Rhea's API refuses it), FastNEAR and NearBlocks,
+verifies the result with
 [`verify-index.ts`](https://github.com/noobshole/svalin-agent/blob/main/apps/api/scripts/verify-index.ts),
 and publishes it to `latest`. The grading code is open and deterministic: the same inputs always
 give the same grades.
