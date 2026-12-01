@@ -24,6 +24,12 @@ concurrency:
   group: build-index
   cancel-in-progress: false
 
+# Rhea Finance's API has answered 403 to GitHub's machines since 30 November 2026. Until it can be
+# read again, both builds leave it out: the pools come from NEAR itself and the prices from Intear
+# and those pools (NEAR_INDEX_PRICES in apps/api/scripts/near-index.ts). Delete this to go back.
+env:
+  NEAR_INDEX_PRICES: intear-near
+
 jobs:
   build:
     runs-on: ubuntu-latest
