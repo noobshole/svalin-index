@@ -1,0 +1,8 @@
+{
+  "day": "2026-12-01",
+  "root": "8758fe829b9127684d89db4af648648be610fba4cb685ed5ec8784f84eab1b39",
+  "fingerprint": "6941a35f7a54a33e8c46d016b45b02c91a2970ed30bd19c2d2a4fca648f51890",
+  "index_sha256": "90ef9f405fe71f8d73cdbe088c26a45227568dc809f29ea48557d91578eb7016",
+  "methodology": "near-token-backing-v1",
+  "tokens": 5137
+}
