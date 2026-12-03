@@ -178,6 +178,9 @@ scripts off and builds nothing. Third-party actions are pinned to exact commits.
 built and published by two more jobs, split the same way. v1 never waits for them, and nothing of
 v2 is put on NEAR.
 
+[`.github/workflows/monitor.yml`](.github/workflows/monitor.yml) compares the newest roots on NEAR with
+the sealed files every half hour, and checks that the Index is fresh and the API and website answer.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE). Please credit Svalin when you use the data.

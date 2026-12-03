@@ -1,0 +1,14 @@
+name: Monitor
+
+# The alarm: runs svalin-agent's Monitor, which checks the API, the website, the age of the Index and
+# that every edition on NEAR is one this repository sealed. Svalin's API starts it every half hour
+# (apps/api/src/lib/index-timer.ts in svalin-agent). A failed run emails the repository owner.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    uses: noobshole/svalin-agent/.github/workflows/monitor.yml@main
