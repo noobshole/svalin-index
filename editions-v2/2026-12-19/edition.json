@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-19T02:14:33.193Z",
+  "methodology": "near-token-backing-v2",
+  "code": {
+    "repository": "https://github.com/noobshole/svalin-agent",
+    "commit": "84ab35779fc1e253259a72bf6a931d35388c6b89"
+  },
+  "files": {
+    "prices": {
+      "path": "inputs/prices.json.gz",
+      "sha256": "07b1442dd4e2e56f859ee8addab57af94b5e03ff2f6786e166716eb551ff9be3"
+    },
+    "pools": {
+      "path": "inputs/pools.json.gz",
+      "sha256": "1ebab5ce0af8c171e8b70cb6b56407c4284b3223e3c4cd23cda7da444691af54"
+    },
+    "index": {
+      "path": "near-token-index.json",
+      "sha256": "72967415403c31fff2a1ef9a72f67aa428cd8cb13e0118b38a491409ec09bb37"
+    },
+    "dclPools": {
+      "path": "inputs/dcl-pools.json.gz",
+      "sha256": "8cc23b5efcf274900c1d18a04f81ac2fcd9806998db204f8e350144d61da3a86"
+    },
+    "history": {
+      "path": "inputs/history.json.gz",
+      "sha256": "cae8a8b3ddcf56547610daf6418ae04e54cc79736e0164725bd0a3aec3482970"
+    },
+    "backingDetail": {
+      "path": "inputs/backing-detail.json.gz",
+      "sha256": "9d0297c0e494ac6038e60fb8e2b07f879148c33d181f583d5045dcd7851f7032"
+    }
+  },
+  "block": {
+    "height": 229681019,
+    "hash": "4VDTyobpbAcCSyLZVumS3Mtn6n8bVxqhTbRDomgHoub9"
+  },
+  "fingerprint": "f248e040f94616791ff91cc19332b85afaeeb64a0b2687a24b44a435c50caae8"
+}
