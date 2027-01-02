@@ -1,0 +1,8 @@
+{
+  "day": "2027-01-02",
+  "root": "05f75276fd25f922c76ef449ae40e600ff77ef5bf32f47395511dcbe8ae1ec80",
+  "fingerprint": "47f1c3a6ebd1526fc3ec68e3408c376c488321f4894ddc7530e79ee5b15ea3ad",
+  "index_sha256": "f67d06573938c02dec470717851560ded6b68b492f8def4e7644feaa57831be3",
+  "methodology": "near-token-backing-v2",
+  "tokens": 5137
+}
